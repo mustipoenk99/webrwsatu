@@ -1,0 +1,546 @@
+/* ==========================================================================
+   Portal Resmi RW 01 - Tema Desain Modern, Bersih & Mobile-First
+   Palet Utama : Hijau Zamrud (#0F766E) & Biru Navy (#1E3A8A)
+   Latar       : Putih Bersih (#F8FAFC)
+   Tipografi   : Plus Jakarta Sans & Inter
+   ========================================================================== */
+
+:root {
+  --rw-primary: #0f766e;
+  --rw-primary-dark: #115e59;
+  --rw-primary-soft: #ccfbf1;
+  --rw-secondary: #1e3a8a;
+  --rw-secondary-soft: #dbeafe;
+  --rw-bg: #f8fafc;
+  --rw-surface: #ffffff;
+  --rw-text: #0f172a;
+  --rw-text-muted: #475569;
+  --rw-border: #e2e8f0;
+  --rw-radius-lg: 1rem;
+  --rw-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --rw-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--rw-bg);
+  color: var(--rw-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Utility Bar */
+.rw-topbar {
+  background-color: var(--rw-secondary);
+  color: #e2e8f0;
+  font-size: 0.8125rem;
+}
+
+.rw-topbar a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.rw-topbar a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.rw-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rw-border);
+  box-shadow: var(--rw-shadow-sm);
+}
+
+.rw-navbar .nav-link {
+  color: var(--rw-text-muted);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.rw-navbar .nav-link:hover,
+.rw-navbar .nav-link.active {
+  color: var(--rw-primary);
+  background-color: rgba(15, 118, 110, 0.08);
+}
+
+.rw-brand-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--rw-primary), var(--rw-secondary));
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn-rw-primary {
+  background-color: var(--rw-primary);
+  border-color: var(--rw-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.6rem 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.btn-rw-primary:hover,
+.btn-rw-primary:focus {
+  background-color: var(--rw-primary-dark);
+  border-color: var(--rw-primary-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-rw-outline {
+  border: 1.5px solid var(--rw-primary);
+  color: var(--rw-primary);
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-rw-outline:hover {
+  background-color: var(--rw-primary);
+  color: #fff;
+}
+
+/* Hero Section */
+.rw-hero {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 48%, #1e3a8a 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.rw-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.14), transparent 45%);
+  pointer-events: none;
+}
+
+.rw-hero-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border-radius: 1.25rem;
+}
+
+/* Section Helpers */
+.rw-section-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--rw-text);
+}
+
+.rw-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--rw-primary-soft);
+  color: var(--rw-primary-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+/* Cards & Stats */
+.rw-card {
+  background-color: var(--rw-surface);
+  border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius-lg);
+  box-shadow: var(--rw-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rw-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--rw-shadow-md);
+}
+
+.rw-stat-card {
+  background: var(--rw-surface);
+  border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius-lg);
+  box-shadow: var(--rw-shadow-md);
+}
+
+.rw-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+/* Gallery Card */
+.rw-gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rw-radius-lg);
+  cursor: pointer;
+}
+
+.rw-gallery-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.rw-gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.rw-gallery-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent);
+  color: #fff;
+}
+
+/* Footer */
+.rw-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+}
+
+.rw-footer a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.rw-footer a:hover {
+  color: #5eead4;
+}
+
+/* Admin Sidebar Layout */
+.rw-admin-sidebar {
+  width: 265px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+}
+
+.rw-admin-sidebar .nav-link {
+  color: #cbd5e1;
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.25rem;
+}
+
+.rw-admin-sidebar .nav-link:hover,
+.rw-admin-sidebar .nav-link.active {
+  background-color: var(--rw-primary);
+  color: #ffffff;
+}
+
+/* Carousel Foto Ketua RW */
+.rw-ketua-carousel .carousel-control-prev,
+.rw-ketua-carousel .carousel-control-next {
+  width: 16%;
+  opacity: 0.92;
+}
+
+.rw-carousel-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.68);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+.rw-carousel-btn:hover {
+  background-color: var(--rw-primary);
+}
+
+.rw-ketua-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem 0.75rem 1.85rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.82), transparent);
+  color: #ffffff;
+  text-align: center;
+}
+
+.rw-ketua-carousel .carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.rw-ketua-carousel .carousel-indicators .active {
+  width: 20px;
+  background-color: #2dd4bf;
+}
+
+/* Frame Slider Foto Kegiatan di Bawah Header & di Atas Menu */
+.rw-activity-slider-frame {
+  background-color: #0f172a;
+  border-bottom: 1px solid var(--rw-border);
+  position: relative;
+}
+
+.rw-activity-slide-img {
+  width: 100%;
+  height: clamp(210px, 31vw, 390px);
+  object-fit: cover;
+  display: block;
+}
+
+.rw-activity-slider-frame .carousel-control-prev,
+.rw-activity-slider-frame .carousel-control-next {
+  width: 5%;
+  min-width: 52px;
+  opacity: 0.95;
+}
+
+.rw-slider-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.rw-slider-arrow:hover {
+  background-color: var(--rw-primary);
+  transform: scale(1.06);
+}
+
+.rw-activity-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 1rem 1.35rem;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.25) 65%, transparent);
+  color: #ffffff;
+}
+
+/* Slider Kartu Mantan Ketua RW */
+.rw-former-slider-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.rw-former-slider-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.rw-former-slider-track::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.rw-former-slide-card {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .rw-former-slide-card {
+    flex: 0 0 calc(50% - 0.625rem);
+  }
+}
+
+@media (min-width: 992px) {
+  .rw-former-slide-card {
+    flex: 0 0 calc(33.333% - 0.85rem);
+  }
+}
+
+/* ==========================================================================
+   Bagan Struktur Organisasi KeRWan (Responsive Tree Chart)
+   ========================================================================== */
+.rw-org-chart {
+  --org-line: #94a3b8;
+  position: relative;
+}
+
+.rw-org-node {
+  background: var(--rw-surface);
+  border: 1px solid var(--rw-border);
+  border-radius: 0.9rem;
+  box-shadow: var(--rw-shadow-sm);
+  padding: 0.9rem 1rem;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rw-org-node:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--rw-shadow-md);
+}
+
+.rw-org-node-leader {
+  background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border: none;
+  max-width: 310px;
+  margin-inline: auto;
+}
+
+.rw-org-node-deputy {
+  border-top: 4px solid var(--rw-secondary);
+  max-width: 280px;
+  margin-inline: auto;
+}
+
+.rw-org-node-staff {
+  border-top: 4px solid var(--rw-primary);
+}
+
+.rw-org-node-seksi {
+  border-top: 3px solid #0284c7;
+}
+
+.rw-org-node-rt {
+  border-left: 4px solid var(--rw-primary);
+  text-align: left;
+  background-color: #f8fafc;
+}
+
+.rw-org-stem {
+  width: 2px;
+  height: 24px;
+  background-color: var(--org-line);
+  margin-inline: auto;
+}
+
+.rw-org-tier-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rw-text-muted);
+  background: #f1f5f9;
+  border: 1px solid var(--rw-border);
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+}
+
+.rw-org-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: relative;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--org-line);
+}
+
+.rw-org-branch-item {
+  position: relative;
+}
+
+.rw-org-branch-item::before {
+  content: '';
+  position: absolute;
+  left: -1.25rem;
+  top: 1.5rem;
+  width: 1.25rem;
+  height: 2px;
+  background-color: var(--org-line);
+}
+
+@media (min-width: 768px) {
+  .rw-org-branch {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1rem 0;
+    padding-left: 0;
+    border-left: none;
+    padding-top: 20px;
+  }
+
+  .rw-org-branch-item {
+    flex: 1 1 200px;
+    max-width: 250px;
+    padding: 0 0.5rem;
+  }
+
+  .rw-org-branch-item-rt {
+    flex: 1 1 175px;
+    max-width: 215px;
+  }
+
+  /* Garis cabang vertikal ke atas menuju jembatan horizontal */
+  .rw-org-branch-item::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    width: 2px;
+    height: 20px;
+    background-color: var(--org-line);
+    transform: translateX(-50%);
+  }
+
+  /* Jembatan horizontal antar item di baris cabang */
+  .rw-org-branch-item::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--org-line);
+  }
+
+  .rw-org-branch-item:first-child::after {
+    left: 50%;
+  }
+
+  .rw-org-branch-item:last-child::after {
+    right: 50%;
+  }
+
+  .rw-org-branch-item:only-child::after {
+    display: none;
+  }
+}

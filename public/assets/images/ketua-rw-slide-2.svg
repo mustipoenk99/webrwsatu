@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Ketua RW 01 Meninjau Kerja Bakti">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" rx="28" fill="url(#bg2)"/>
+  <path d="M0 350 Q140 310 280 345 T480 330 L480 480 L0 480 Z" fill="#0F766E" opacity="0.22"/>
+  <circle cx="380" cy="95" r="42" fill="#FDE68A" opacity="0.9"/>
+  <g transform="translate(80,145)">
+    <circle cx="90" cy="70" r="44" fill="#0F766E"/>
+    <path d="M20 220 C20 145 160 145 160 220 Z" fill="#1E3A8A"/>
+  </g>
+  <g transform="translate(225,165)">
+    <circle cx="80" cy="65" r="38" fill="#115E59"/>
+    <path d="M20 200 C20 135 140 135 140 200 Z" fill="#0F766E"/>
+  </g>
+  <rect x="64" y="388" width="352" height="44" rx="12" fill="#FFFFFF" opacity="0.92"/>
+  <text x="240" y="416" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#0F172A">Kerja Bakti &amp; Lingkungan Asri RW 01</text>
+</svg>

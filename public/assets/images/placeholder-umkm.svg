@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ilustrasi UMKM Warga">
+  <rect width="640" height="400" fill="#F1F5F9"/>
+  <rect x="140" y="100" width="360" height="220" rx="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="5"/>
+  <path d="M125 110 L515 110 L495 160 L145 160 Z" fill="#0F766E"/>
+  <text x="320" y="240" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="700" fill="#1E3A8A">UMKM Warga RW 01</text>
+</svg>

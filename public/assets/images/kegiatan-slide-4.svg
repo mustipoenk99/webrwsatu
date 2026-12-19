@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="Bazar UMKM Warga RW 01">
+  <defs>
+    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#115E59"/>
+      <stop offset="50%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#g4)"/>
+  <g transform="translate(860,96)">
+    <rect x="20" y="55" width="260" height="165" rx="18" fill="#FFFFFF" opacity="0.96"/>
+    <path d="M0 62 L300 62 L280 18 L20 18 Z" fill="#F59E0B"/>
+    <rect x="55" y="105" width="80" height="80" rx="10" fill="#CCFBF1"/>
+    <rect x="165" y="105" width="80" height="80" rx="10" fill="#DBEAFE"/>
+  </g>
+  <rect x="88" y="96" width="185" height="34" rx="17" fill="#CCFBF1"/>
+  <text x="180" y="118" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#0F766E">EKONOMI WARGA</text>
+  <text x="88" y="176" font-family="sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">Bazar UMKM &amp; Kegiatan Sosial</text>
+  <text x="88" y="218" font-family="sans-serif" font-size="20" fill="#E2E8F0">Pemberdayaan produk kuliner, jasa, dan kerajinan warga RW 01</text>
+</svg>
