@@ -7,6 +7,7 @@ use App\Models\Berita;
 use App\Models\LayananSurat;
 use App\Models\Pengaduan;
 use App\Models\Umkm;
+use App\Models\Usulan;
 use App\Services\KasRwService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -37,6 +38,8 @@ class DashboardController extends Controller
         // Statistik konten & kas
         $totalBeritaPublished = Berita::query()->published()->count();
         $totalUmkmAktif = Umkm::query()->active()->count();
+        $totalUsulanMusrenbang = Usulan::query()->visibleForUser($user)->where('jenis_usulan', 'musrenbang')->count();
+        $totalUsulanRtb = Usulan::query()->visibleForUser($user)->where('jenis_usulan', 'rtb')->count();
         $ringkasanKas = $kasRwService->getRingkasanSaldo();
         $grafikKas = $kasRwService->getGrafikBulanan(6);
 
@@ -62,6 +65,8 @@ class DashboardController extends Controller
             'aduanBaruCount',
             'totalBeritaPublished',
             'totalUmkmAktif',
+            'totalUsulanMusrenbang',
+            'totalUsulanRtb',
             'ringkasanKas',
             'grafikKas',
             'suratTerbaru',

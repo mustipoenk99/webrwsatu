@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             RtSeeder::class,
             UserSeeder::class,
             SettingSeeder::class,
+            KamusUsulanSeeder::class,
             DemoContentSeeder::class,
         ]);
     }

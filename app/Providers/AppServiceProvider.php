@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\Galeri;
 use App\Models\LayananSurat;
+use App\Models\Usulan;
 use App\Policies\LayananSuratPolicy;
+use App\Policies\UsulanPolicy;
 use App\Services\SettingService;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
@@ -27,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
         Gate::policy(LayananSurat::class, LayananSuratPolicy::class);
+        Gate::policy(Usulan::class, UsulanPolicy::class);
 
         View::composer(['layouts.*', 'public.*', 'admin.*'], function ($view) use ($settingService) {
             if (!array_key_exists('settings', $view->getData())) {

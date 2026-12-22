@@ -31,5 +31,12 @@ Route::name('public.')->group(function () {
         ->middleware('throttle:10,1')
         ->name('layanan.aduan.store');
 
+    Route::get('/usulan-musrenbang', [PortalController::class, 'usulan'])->name('usulan');
+    Route::post('/usulan-musrenbang', [PortalController::class, 'storeUsulan'])
+        ->middleware(['auth', 'throttle:20,1'])
+        ->name('usulan.store');
+    Route::get('/usulan-musrenbang/export-excel', [PortalController::class, 'exportUsulanExcel'])
+        ->name('usulan.export.excel');
+
     Route::get('/kontak', [PortalController::class, 'kontak'])->name('kontak');
 });

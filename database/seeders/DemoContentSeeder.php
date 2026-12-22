@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Berita;
 use App\Models\Galeri;
+use App\Models\KamusUsulan;
 use App\Models\KasRw;
 use App\Models\LayananSurat;
 use App\Models\Pengaduan;
@@ -11,6 +12,7 @@ use App\Models\Pengurus;
 use App\Models\Rt;
 use App\Models\Umkm;
 use App\Models\User;
+use App\Models\Usulan;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Crypt;
 
@@ -424,5 +426,133 @@ class DemoContentSeeder extends Seeder
                 'status' => 'baru',
             ]
         );
+
+        // 8. Contoh Usulan Musrenbang (Form 2.3) & RT Berkelas (Form 1.3)
+        $kamusMusrenPaving = KamusUsulan::query()
+            ->where('jenis_usulan', 'musrenbang')
+            ->where('uraian', 'like', '%Pavingisasi K300%')
+            ->first()
+            ?? KamusUsulan::query()->where('jenis_usulan', 'musrenbang')->first();
+
+        $kamusMusrenDrainase = KamusUsulan::query()
+            ->where('jenis_usulan', 'musrenbang')
+            ->where('uraian', 'like', '%Box Culvert Monolit 40 x 40%')
+            ->first()
+            ?? $kamusMusrenPaving;
+
+        $kamusRtbPaving = KamusUsulan::query()
+            ->where('jenis_usulan', 'rtb')
+            ->where('uraian', 'like', '%Paving 3 Dimensi K300%')
+            ->first()
+            ?? KamusUsulan::query()->where('jenis_usulan', 'rtb')->first();
+
+        $kamusRtbBiopori = KamusUsulan::query()
+            ->where('jenis_usulan', 'rtb')
+            ->where('uraian', 'like', '%Biopori%')
+            ->first()
+            ?? $kamusRtbPaving;
+
+        if ($kamusMusrenPaving && $kamusRtbPaving) {
+            $ketuaRt01 = User::query()->where('email', 'rt01@rw01.id')->first() ?? $admin;
+            $ketuaRt02 = User::query()->where('email', 'rt02@rw01.id')->first() ?? $admin;
+
+            $usulanSamples = [
+                [
+                    'kode_usulan' => 'MUS-202612-0001',
+                    'user_id' => $ketuaRt01->id,
+                    'rt_id' => $rt01->id,
+                    'kamus_usulan_id' => $kamusMusrenPaving->id,
+                    'jenis_usulan' => 'musrenbang',
+                    'tahun_usulan' => 2028,
+                    'prioritas' => 1,
+                    'perangkat_daerah' => $kamusMusrenPaving->perangkat_daerah,
+                    'uraian_usulan' => $kamusMusrenPaving->uraian,
+                    'satuan' => $kamusMusrenPaving->satuan,
+                    'harga_satuan' => $kamusMusrenPaving->harga_satuan,
+                    'volume' => 100,
+                    'subtotal_biaya' => round((float) $kamusMusrenPaving->harga_satuan * 100, 2),
+                    'permasalahan' => 'P1 paving rusak dan bergelombang saat musim hujan di akses jalan utama warga.',
+                    'kelompok_sasaran' => 'Warga RW 01 (RT 01)',
+                    'alamat_lokasi' => 'Jl. LA Sucipto Gg. Melati No. 20, RT 01 / RW 01',
+                    'keterangan' => 'Usulan prioritas hasil Rembug RW 01 Pandanwangi.',
+                    'status' => 'disetujui_rw',
+                    'verified_by' => $admin->id,
+                    'verified_at' => now()->subDays(1),
+                ],
+                [
+                    'kode_usulan' => 'MUS-202612-0002',
+                    'user_id' => $ketuaRt02->id,
+                    'rt_id' => $rt02->id,
+                    'kamus_usulan_id' => $kamusMusrenDrainase->id,
+                    'jenis_usulan' => 'musrenbang',
+                    'tahun_usulan' => 2028,
+                    'prioritas' => 2,
+                    'perangkat_daerah' => $kamusMusrenDrainase->perangkat_daerah,
+                    'uraian_usulan' => $kamusMusrenDrainase->uraian,
+                    'satuan' => $kamusMusrenDrainase->satuan,
+                    'harga_satuan' => $kamusMusrenDrainase->harga_satuan,
+                    'volume' => 4,
+                    'subtotal_biaya' => round((float) $kamusMusrenDrainase->harga_satuan * 4, 2),
+                    'permasalahan' => 'Saluran drainase eksisting menyempit sehingga air meluap ketika hujan deras.',
+                    'kelompok_sasaran' => 'Warga RT 02 / RW 01 (85 KK)',
+                    'alamat_lokasi' => 'Jl. Melati Blok B, RT 02 / RW 01, Kel. Pandanwangi',
+                    'keterangan' => 'Mendukung program penanganan genangan Kelurahan Pandanwangi.',
+                    'status' => 'diajukan',
+                    'verified_by' => null,
+                    'verified_at' => null,
+                ],
+                [
+                    'kode_usulan' => 'RTB-202612-0001',
+                    'user_id' => $ketuaRt01->id,
+                    'rt_id' => $rt01->id,
+                    'kamus_usulan_id' => $kamusRtbPaving->id,
+                    'jenis_usulan' => 'rtb',
+                    'tahun_usulan' => 2028,
+                    'prioritas' => 1,
+                    'perangkat_daerah' => $kamusRtbPaving->perangkat_daerah,
+                    'uraian_usulan' => $kamusRtbPaving->uraian,
+                    'satuan' => $kamusRtbPaving->satuan,
+                    'harga_satuan' => $kamusRtbPaving->harga_satuan,
+                    'volume' => 100,
+                    'subtotal_biaya' => round((float) $kamusRtbPaving->harga_satuan * 100, 2),
+                    'permasalahan' => 'P1 paving gang permukiman rusak parah dan licin.',
+                    'kelompok_sasaran' => 'Warga RT 01 RW 01',
+                    'alamat_lokasi' => 'Jl. LA Sucipto 35, RT 01 / RW 01, Kel. Pandanwangi',
+                    'keterangan' => 'Usulan RT Berkelas prioritas pertama RT 01.',
+                    'status' => 'disetujui_rw',
+                    'verified_by' => $admin->id,
+                    'verified_at' => now()->subDays(1),
+                ],
+                [
+                    'kode_usulan' => 'RTB-202612-0002',
+                    'user_id' => $ketuaRt02->id,
+                    'rt_id' => $rt02->id,
+                    'kamus_usulan_id' => $kamusRtbBiopori->id,
+                    'jenis_usulan' => 'rtb',
+                    'tahun_usulan' => 2028,
+                    'prioritas' => 2,
+                    'perangkat_daerah' => $kamusRtbBiopori->perangkat_daerah,
+                    'uraian_usulan' => $kamusRtbBiopori->uraian,
+                    'satuan' => $kamusRtbBiopori->satuan,
+                    'harga_satuan' => $kamusRtbBiopori->harga_satuan,
+                    'volume' => 25,
+                    'subtotal_biaya' => round((float) $kamusRtbBiopori->harga_satuan * 25, 2),
+                    'permasalahan' => 'Minimnya titik resapan air di lingkungan gang RT 02.',
+                    'kelompok_sasaran' => 'Warga RT 02 RW 01',
+                    'alamat_lokasi' => 'Sepanjang Gang Kenanga, RT 02 / RW 01',
+                    'keterangan' => 'Mendukung gerakan 500 biopori Kelurahan Pandanwangi.',
+                    'status' => 'diajukan',
+                    'verified_by' => null,
+                    'verified_at' => null,
+                ],
+            ];
+
+            foreach ($usulanSamples as $u) {
+                Usulan::query()->updateOrCreate(
+                    ['kode_usulan' => $u['kode_usulan']],
+                    $u
+                );
+            }
+        }
     }
 }

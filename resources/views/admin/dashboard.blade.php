@@ -89,6 +89,33 @@
         </div>
     </div>
 
+    {{-- Pintasan Usulan Musrenbang & RT Berkelas --}}
+    <div class="rw-card p-3 p-md-4 mb-4 border-start border-4 border-info">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h6 fw-bold mb-1">
+                    <i class="bi bi-building-up text-info me-1"></i>
+                    Rekapitulasi Usulan Musrenbang &amp; RT Berkelas (RTB)
+                </h2>
+                <small class="text-muted">
+                    Tercatat <strong>{{ number_format($totalUsulanMusrenbang ?? 0) }}</strong> usulan Musrenbang (Lampiran IA) dan
+                    <strong>{{ number_format($totalUsulanRtb ?? 0) }}</strong> usulan RT Berkelas (Lampiran II).
+                </small>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('admin.usulan.create') }}" class="btn btn-sm btn-rw-primary">
+                    <i class="bi bi-plus-lg me-1"></i> Input Usulan
+                </a>
+                <a href="{{ route('admin.usulan.export.excel', ['jenis_usulan' => 'musrenbang']) }}" class="btn btn-sm btn-success">
+                    <i class="bi bi-file-earmark-excel me-1"></i> Excel Form 2.3
+                </a>
+                <a href="{{ route('admin.usulan.export.excel', ['jenis_usulan' => 'rtb']) }}" class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-file-earmark-excel me-1"></i> Excel Form 1.3
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="row g-4">
         {{-- Antrean Pengajuan Surat Terbaru --}}
         <div class="col-lg-7">

@@ -40,6 +40,9 @@
             <a class="nav-link {{ request()->routeIs('admin.pengaduan.*') ? 'active' : '' }}" href="{{ route('admin.pengaduan.index') }}">
                 <i class="bi bi-megaphone"></i> Pengaduan Warga
             </a>
+            <a class="nav-link {{ request()->routeIs('admin.usulan.*') ? 'active' : '' }}" href="{{ route('admin.usulan.index') }}">
+                <i class="bi bi-building-up"></i> Musrenbang &amp; RTB
+            </a>
 
             @if($authUser?->hasRole(['super_admin', 'pengurus']))
                 <div class="small text-uppercase text-secondary fw-bold px-2 mt-3 mb-1" style="font-size: 0.7rem;">Konten &amp; Keuangan</div>
@@ -98,6 +101,7 @@
                 <a class="nav-link text-white" href="{{ route('admin.dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
                 <a class="nav-link text-white" href="{{ route('admin.surat.index') }}"><i class="bi bi-file-earmark-check me-2"></i>Pengajuan Surat</a>
                 <a class="nav-link text-white" href="{{ route('admin.pengaduan.index') }}"><i class="bi bi-megaphone me-2"></i>Pengaduan Warga</a>
+                <a class="nav-link text-white" href="{{ route('admin.usulan.index') }}"><i class="bi bi-building-up me-2"></i>Musrenbang &amp; RTB</a>
                 @if($authUser?->hasRole(['super_admin', 'pengurus']))
                     <a class="nav-link text-white" href="{{ route('admin.berita.index') }}"><i class="bi bi-newspaper me-2"></i>Berita &amp; Agenda</a>
                     <a class="nav-link text-white" href="{{ route('admin.galeri.index') }}"><i class="bi bi-images me-2"></i>Galeri Kegiatan</a>

@@ -2,25 +2,32 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Exports\UsulanExcelExporter;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UsulanRequest;
 use App\Models\Berita;
+use App\Models\KamusUsulan;
 use App\Models\KasRw;
 use App\Models\LayananSurat;
 use App\Models\Pengaduan;
 use App\Models\Pengurus;
 use App\Models\Rt;
 use App\Models\Umkm;
+use App\Models\Usulan;
 use App\Services\KasRwService;
 use App\Services\KodeGeneratorService;
 use App\Services\SettingService;
+use App\Traits\HandlesPublicUpload;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class PortalController extends Controller
 {
+    use HandlesPublicUpload;
     /**
      * Halaman Profil RW 01: Sejarah, Visi Misi, Bagan Struktur Organisasi, Daftar RT, & Peta Lokasi.
      */
@@ -406,5 +413,99 @@ class PortalController extends Controller
     public function kontak(): View
     {
         return view('public.kontak');
+    }
+
+    /**
+     * Halaman Usulan Musrenbang (Lampiran IA) & RT Berkelas (Lampiran II).
+     * Pengajuan usulan dibuka untuk warga/operator terdaftar, sedangkan rekapitulasi & ekspor Excel dapat dipantau terbuka.
+     */
+    public function usulan(Request $request): View
+    {
+        $jenis = in_array($request->string('jenis_usulan')->toString(), ['musrenbang', 'rtb'], true)
+            ? $request->string('jenis_usulan')->toString()
+            : '';
+        $rtFilter = $request->integer('rt_id');
+
+        $daftarRt = Rt::query()->active()->orderBy('nomor_rt')->get();
+
+        $usulans = Usulan::query()
+            ->with(['rt:id,nomor_rt,nama_rt', 'kamus:id,no_urut,lampiran,kode_program,sub_kegiatan', 'pengusul:id,name'])
+            ->when($jenis !== '', fn ($q) => $q->where('jenis_usulan', $jenis))
+            ->when($rtFilter > 0, fn ($q) => $q->where('rt_id', $rtFilter))
+            ->orderBy('prioritas')
+            ->latest('id')
+            ->paginate(12)
+            ->withQueryString();
+
+        $stats = [
+            'count_musrenbang' => Usulan::query()->where('jenis_usulan', 'musrenbang')->count(),
+            'biaya_musrenbang' => (float) Usulan::query()->where('jenis_usulan', 'musrenbang')->sum('subtotal_biaya'),
+            'count_rtb' => Usulan::query()->where('jenis_usulan', 'rtb')->count(),
+            'biaya_rtb' => (float) Usulan::query()->where('jenis_usulan', 'rtb')->sum('subtotal_biaya'),
+            'kamus_musrenbang' => KamusUsulan::query()->active()->where('jenis_usulan', 'musrenbang')->count(),
+            'kamus_rtb' => KamusUsulan::query()->active()->where('jenis_usulan', 'rtb')->count(),
+        ];
+
+        $user = Auth::user()?->loadMissing(['role', 'rt']);
+        $kamusItems = $user ? KamusUsulan::payloadForForm() : [];
+        $paguSummary = Usulan::paguSummaryPayload(2028);
+
+        return view('public.usulan', compact(
+            'daftarRt',
+            'usulans',
+            'jenis',
+            'rtFilter',
+            'stats',
+            'user',
+            'kamusItems',
+            'paguSummary'
+        ));
+    }
+
+    /**
+     * Simpan pengajuan usulan Musrenbang / RTB dari warga atau pengurus yang sudah masuk.
+     */
+    public function storeUsulan(UsulanRequest $request, KodeGeneratorService $kodeGen): RedirectResponse
+    {
+        $kamus = $request->resolvedKamus();
+        $lampiranPath = $this->replacePublicFile($request->file('lampiran_foto'), null, 'usulan');
+        $kodeUsulan = $kodeGen->kodeUsulan($kamus->jenis_usulan);
+
+        Usulan::create(array_merge(
+            Usulan::attributesFromKamus($kamus, $request->validated(), $lampiranPath),
+            [
+                'kode_usulan' => $kodeUsulan,
+                'user_id' => Auth::id(),
+                'status' => 'diajukan',
+            ]
+        ));
+
+        return redirect()
+            ->route('public.usulan', ['jenis_usulan' => $kamus->jenis_usulan])
+            ->with('success_usulan', "Usulan {$kodeUsulan} berhasil diajukan dan masuk daftar rekapitulasi RW 01!");
+    }
+
+    /**
+     * Unduh Rekapitulasi Usulan ke Excel (Form 2.3 Musrenbang atau Form 1.3 RT Berkelas).
+     */
+    public function exportUsulanExcel(
+        Request $request,
+        UsulanExcelExporter $exporter,
+        SettingService $settingService
+    ): BinaryFileResponse {
+        $jenis = $request->string('jenis_usulan')->toString() === 'rtb' ? 'rtb' : 'musrenbang';
+        $rtFilterId = $request->integer('rt_id');
+
+        $usulans = Usulan::query()
+            ->with(['rt', 'kamus'])
+            ->where('jenis_usulan', $jenis)
+            ->when($rtFilterId > 0, fn ($q) => $q->where('rt_id', $rtFilterId))
+            ->orderBy('prioritas')
+            ->orderBy('id')
+            ->get();
+
+        $filterRt = $rtFilterId > 0 ? Rt::query()->find($rtFilterId) : null;
+
+        return $exporter->download($jenis, $usulans, $settingService->allPublic(), $filterRt);
     }
 }

@@ -189,6 +189,9 @@
                             <a class="nav-link {{ request()->routeIs('public.layanan') ? 'active' : '' }}" href="{{ route('public.layanan') }}">Layanan &amp; Aduan</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('public.usulan*') ? 'active' : '' }}" href="{{ route('public.usulan') }}">Musrenbang &amp; RTB</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('public.kontak') ? 'active' : '' }}" href="{{ route('public.kontak') }}">Kontak</a>
                         </li>
                     </ul>
@@ -285,6 +288,7 @@
                         <li><a href="{{ route('public.layanan') }}#form-surat">Pengajuan Surat Pengantar</a></li>
                         <li><a href="{{ route('public.layanan') }}#tracking-surat">Cek Status Surat</a></li>
                         <li><a href="{{ route('public.layanan') }}#form-pengaduan">Aspirasi &amp; Pengaduan</a></li>
+                        <li><a href="{{ route('public.usulan') }}">Usulan Musrenbang &amp; RTB</a></li>
                         <li><a href="{{ route('public.umkm') }}">Direktori UMKM Warga</a></li>
                     </ul>
                 </div>

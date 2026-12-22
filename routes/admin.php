@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\RtController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UmkmController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UsulanController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,16 @@ Route::prefix('admin')
         Route::patch('/pengaduan/{pengaduan}', [PengaduanController::class, 'update'])
             ->middleware('role:super_admin,pengurus')
             ->name('pengaduan.update');
+
+        // Usulan Musrenbang (Lampiran IA) & RT Berkelas (Lampiran II) + Export Excel Form 2.3 / Form 1.3
+        Route::get('/usulan/kamus', [UsulanController::class, 'kamus'])->name('usulan.kamus');
+        Route::get('/usulan/export-excel', [UsulanController::class, 'exportExcel'])->name('usulan.export.excel');
+        Route::patch('/usulan/{usulan}/status', [UsulanController::class, 'updateStatus'])
+            ->middleware('role:super_admin,pengurus')
+            ->name('usulan.update_status');
+        Route::resource('usulan', UsulanController::class)->except(['show'])->parameters([
+            'usulan' => 'usulan',
+        ]);
 
         // Modul Konten, Galeri, Pengurus, UMKM & Kas RW (Super Admin RW & Pengurus/Bendahara)
         Route::middleware('role:super_admin,pengurus')->group(function () {

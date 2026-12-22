@@ -16,6 +16,8 @@ SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- Hapus tabel jika sudah ada (urutan anak -> induk)
+DROP TABLE IF EXISTS `usulans`;
+DROP TABLE IF EXISTS `kamus_usulans`;
 DROP TABLE IF EXISTS `settings`;
 DROP TABLE IF EXISTS `pengaduan`;
 DROP TABLE IF EXISTS `layanan_surat`;
@@ -379,3 +381,77 @@ CREATE TABLE `settings` (
   CONSTRAINT `fk_settings_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   COMMENT='Pengaturan dinamis identitas portal, teks sambutan, batas wilayah, maps, dan kontak';
+
+-- ----------------------------------------------------------------------------
+-- 12. TABEL KAMUS_USULANS (Master Kamus Usulan Lampiran IA & Lampiran II)
+-- ----------------------------------------------------------------------------
+CREATE TABLE `kamus_usulans` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `jenis_usulan` ENUM('musrenbang', 'rtb') NOT NULL,
+  `lampiran` VARCHAR(20) NOT NULL,
+  `tema_no` VARCHAR(10) NULL DEFAULT NULL,
+  `tema_kamus` TEXT NOT NULL,
+  `program_strategis_nasional` TEXT NULL DEFAULT NULL,
+  `dasabakti` TEXT NULL DEFAULT NULL,
+  `no_urut` SMALLINT UNSIGNED NOT NULL,
+  `kode_program` VARCHAR(40) NOT NULL,
+  `program` TEXT NOT NULL,
+  `kode_kegiatan` VARCHAR(40) NOT NULL,
+  `kegiatan` TEXT NOT NULL,
+  `kode_sub_kegiatan` VARCHAR(40) NOT NULL,
+  `sub_kegiatan` TEXT NOT NULL,
+  `uraian` TEXT NOT NULL,
+  `definisi_ketentuan` LONGTEXT NULL DEFAULT NULL,
+  `satuan` VARCHAR(60) NOT NULL,
+  `harga_satuan` DECIMAL(15, 2) NOT NULL,
+  `perangkat_daerah` VARCHAR(180) NOT NULL,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_kamus_jenis_no` (`jenis_usulan`, `no_urut`),
+  KEY `idx_kamus_jenis_pd` (`jenis_usulan`, `perangkat_daerah`),
+  KEY `idx_kamus_active` (`is_active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='Kamus usulan Musrenbang (Lampiran IA) dan RT Berkelas (Lampiran II)';
+
+-- ----------------------------------------------------------------------------
+-- 13. TABEL USULANS (Entrian Usulan Musrenbang Form 2.3 & RT Berkelas Form 1.3)
+-- ----------------------------------------------------------------------------
+CREATE TABLE `usulans` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `kode_usulan` VARCHAR(35) NOT NULL,
+  `user_id` BIGINT UNSIGNED NULL DEFAULT NULL,
+  `rt_id` BIGINT UNSIGNED NULL DEFAULT NULL,
+  `kamus_usulan_id` BIGINT UNSIGNED NOT NULL,
+  `jenis_usulan` ENUM('musrenbang', 'rtb') NOT NULL,
+  `tahun_usulan` SMALLINT UNSIGNED NOT NULL DEFAULT 2028,
+  `prioritas` SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  `perangkat_daerah` VARCHAR(180) NOT NULL,
+  `uraian_usulan` TEXT NOT NULL,
+  `satuan` VARCHAR(60) NOT NULL,
+  `harga_satuan` DECIMAL(15, 2) NOT NULL,
+  `volume` DECIMAL(12, 2) NOT NULL,
+  `subtotal_biaya` DECIMAL(18, 2) NOT NULL,
+  `permasalahan` TEXT NOT NULL,
+  `kelompok_sasaran` VARCHAR(180) NOT NULL,
+  `alamat_lokasi` VARCHAR(255) NOT NULL,
+  `keterangan` TEXT NULL DEFAULT NULL,
+  `lampiran_foto` VARCHAR(255) NULL DEFAULT NULL,
+  `status` ENUM('diajukan', 'disetujui_rw', 'prioritas_musrenbang', 'ditolak') NOT NULL DEFAULT 'diajukan',
+  `catatan_admin` TEXT NULL DEFAULT NULL,
+  `verified_by` BIGINT UNSIGNED NULL DEFAULT NULL,
+  `verified_at` TIMESTAMP NULL DEFAULT NULL,
+  `created_at` TIMESTAMP NULL DEFAULT NULL,
+  `updated_at` TIMESTAMP NULL DEFAULT NULL,
+  `deleted_at` TIMESTAMP NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_usulans_kode` (`kode_usulan`),
+  KEY `idx_usulans_jenis_rt_status` (`jenis_usulan`, `rt_id`, `status`),
+  KEY `idx_usulans_jenis_prioritas` (`jenis_usulan`, `prioritas`),
+  CONSTRAINT `fk_usulans_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_usulans_rt` FOREIGN KEY (`rt_id`) REFERENCES `rt` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
+  CONSTRAINT `fk_usulans_kamus` FOREIGN KEY (`kamus_usulan_id`) REFERENCES `kamus_usulans` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_usulans_verifier` FOREIGN KEY (`verified_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  COMMENT='Usulan kegiatan Musrenbang dan RT Berkelas RW 01';
